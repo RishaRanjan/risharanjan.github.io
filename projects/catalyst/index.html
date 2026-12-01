@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catalyst | Risha Ranjan</title>
-    <meta name="description" content="Catalyst: an autonomous mobile manipulator for lab automation with 80% end-to-end wellplate pick-and-place success.">
+    <meta name="description" content="Catalyst: an autonomous mobile manipulator for lab automation with 92% first-try wellplate pick success over 10.2 hours of logged runs.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Catalyst | Risha Ranjan">
-    <meta property="og:description" content="Catalyst: an autonomous mobile manipulator for lab automation with 80% end-to-end wellplate pick-and-place success.">
+    <meta property="og:description" content="Catalyst: an autonomous mobile manipulator for lab automation with 92% first-try wellplate pick success over 10.2 hours of logged runs.">
     <meta property="og:image" content="https://risharanjan.github.io/assets/catalyst_fvd.jpg">
     <meta property="og:url" content="https://risharanjan.github.io/projects/catalyst/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../../style.css?v=4">
+    <link rel="stylesheet" href="../../style.css?v=5">
     <link rel="icon" type="image/png" href="../../assets/logo.png">
 </head>
 
@@ -38,7 +38,7 @@
 
     <main class="container project-page">
         <section class="project-detail-header">
-            <span class="tag tag-green">Completed</span>
+            <span class="tag tag-green">Completed · Jan – Nov 2026</span>
             <h1>Catalyst: Mobile Manipulator for Lab Automation</h1>
             <p class="authors">Team D: <strong>Risha Ranjan (Project Manager)</strong>, Srishti Gupta, Shua Halle,
                 Andrew Noble, Aman Tambi</p>
@@ -49,51 +49,38 @@
             <div>
                 <h2>Project Overview</h2>
                 <p>
-                    Catalyst is an autonomous mobile manipulator that moves 96-well plates between lab instruments
-                    (a Hamilton liquid handler and a CLARIOstar plate reader) in a cloud lab. As
-                    <strong>Project Manager</strong> and <strong>perception/manipulation lead</strong>, I built the
-                    pipeline from raw <strong>RGB-D</strong> data to a collision-free grasp:
-                    <strong>camera calibration</strong>, <strong>markerless 6-DoF pose estimation</strong>,
-                    <strong>MoveIt 2</strong> motion planning, and <strong>behavior-tree</strong> pick skills on
-                    <strong>ROS 2 Jazzy</strong>.
+                    Catalyst is an autonomous mobile manipulator that moves 96-well plates between lab instruments.
+                    As <strong>Project Manager</strong> and <strong>perception/manipulation lead</strong>, I built its
+                    pipeline from <strong>RGB-D</strong> camera data to collision-free grasps on
+                    <strong>ROS 2</strong>.
                 </p>
                 <div class="stat-row">
                     <div class="stat">
-                        <span class="stat-value">80%</span>
-                        <span class="stat-label">end-to-end pick-and-place success</span>
+                        <span class="stat-value">92%</span>
+                        <span class="stat-label">first-try pick success (132 of 144)</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-value">~4 min</span>
-                        <span class="stat-label">per autonomous cycle</span>
+                        <span class="stat-value">88%</span>
+                        <span class="stat-label">first-try place success (81 of 92)</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-value">2.3 mm</span>
-                        <span class="stat-label">mean camera-to-arm calibration error</span>
+                        <span class="stat-value">8.6 min</span>
+                        <span class="stat-label">per plate, over 57 plates</span>
                     </div>
                 </div>
+                <p class="stat-note">Measured over 10.2 hours of autonomous runs.</p>
             </div>
             <img src="../../assets/catalyst_fvd.jpg" alt="Catalyst mobile manipulator in the cloud lab"
                 class="overview-photo">
         </section>
 
         <section class="project-section">
-            <h2>Full Autonomous Run</h2>
-            <p class="section-caption">Catalyst running a multi-plate workflow across the dispenser, Hamilton, and
-                CLARIOstar (3x speed).</p>
+            <h2>Final Demo in 2 Minutes</h2>
+            <p class="section-caption">Three experiments run in parallel across six lab stations: 161 steps in 32
+                minutes, including a failed load the robot recovered from on its own.</p>
             <div class="video-container-wide">
-                <iframe src="https://www.youtube-nocookie.com/embed/79lhniF1F90" title="Catalyst full autonomous run"
+                <iframe src="https://www.youtube-nocookie.com/embed/rxJr-V4bVEE" title="Catalyst final demo in 2 minutes"
                     loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-            </div>
-        </section>
-
-        <section class="project-section">
-            <h2>Autonomous Place Demo</h2>
-            <p class="section-caption">Catalyst placing a wellplate onto the Hamilton liquid-handler deck (sped up).</p>
-            <div class="video-container-wide">
-                <video autoplay muted loop playsinline>
-                    <source src="../../assets/place_hamiltont_fast.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
             </div>
         </section>
 
@@ -101,62 +88,22 @@
             <div class="content-grid">
                 <div class="description">
                     <h2>My Work</h2>
-
-                    <h4>Markerless 6-DoF Pose Estimation</h4>
                     <ul>
-                        <li>Deployed <strong>FoundationPose</strong> in <strong>Docker</strong> on an RTX 4080 and
-                            fixed a <strong>CUDA</strong> compile failure (nvdiffrast / sm_89) so it could run on that
-                            GPU.</li>
-                        <li>Served poses to the robot's <strong>Jetson AGX Orin</strong> through a networked pose
-                            service that takes one RGB-D snapshot per request.</li>
-                        <li>Replaced hand-drawn masks with text-prompted <strong>SAM 3</strong> segmentation and
-                            geometric mask checks, matching hand-drawn masks to within 1 mm at about 1.9 s per
-                            request.</li>
-                        <li>Made poses reliable on <strong>transparent, nearly symmetric</strong> plates with flip
-                            correction, rejection of upside-down poses, and multi-snapshot averaging.</li>
-                        <li>Set up <strong>two-camera perception</strong>: the base D435i finds plates and aims the
-                            wrist D405, which gives the precise grasp pose and picks the right plate when several are
-                            in view.</li>
-                        <li>Earlier, trained a <strong>YOLO</strong> plate detector on 660 labeled images (with
-                            Roboflow augmentation) and deployed it as a real-time <strong>ROS 2 inference
-                            node</strong>.</li>
+                        <li><strong>Markerless 6-DoF pose estimation</strong> with <strong>SAM 3</strong> segmentation
+                            and <strong>FoundationPose</strong>, made reliable on transparent, symmetric plates</li>
+                        <li><strong>Two-camera perception</strong>: the base camera finds plates and the wrist camera
+                            gives the precise grasp pose</li>
+                        <li><strong>Hand-eye calibration</strong> (AprilTag/ChArUco) to 2.3 mm mean error</li>
+                        <li><strong>Pick skills</strong> with <strong>MoveIt 2</strong> and <strong>OctoMap</strong>
+                            collision checking, plus planning fallbacks and unit tests</li>
+                        <li><strong>Force-torque sensing</strong> for contact detection and safety stops</li>
+                        <li>Led the <strong>5-person team</strong> and designed the arm mount</li>
                     </ul>
                     <figure class="project-figure">
                         <img src="../../assets/overlay.png"
                             alt="Estimated wellplate pose overlaid on the camera image, showing the plate outline, A1 well, and pose axes">
-                        <figcaption>Estimated wellplate pose overlaid on the camera image: plate outline, A1 well, and
-                            pose axes.</figcaption>
+                        <figcaption>Estimated plate pose from FoundationPose.</figcaption>
                     </figure>
-
-                    <h4>Calibration</h4>
-                    <ul>
-                        <li>Did <strong>eye-in-hand and eye-to-hand calibration</strong> (AX = XB) with
-                            <strong>AprilTag</strong> and <strong>ChArUco</strong> targets, and built a reusable
-                            <code>arm_calib</code> ROS 2 package. The base camera's mean error is 2.26 mm /
-                            0.91&deg;.</li>
-                    </ul>
-
-                    <h4>Manipulation &amp; Motion Planning</h4>
-                    <ul>
-                        <li>Built the <strong>Hamilton hand-off pick skill</strong>: a pre-pick <strong>action
-                            server</strong>, instrument collision boxes placed in the planning scene relative to the
-                            <strong>FoundationPose</strong> pose of the tray or plate, slot selection based on reach,
-                            and planning fallbacks. It's covered by <strong>unit tests</strong>.</li>
-                        <li>Ran collision-checked <strong>inverse kinematics</strong> with <strong>OctoMap</strong>,
-                            tracked IK failures down to a stale <strong>URDF/SRDF</strong>, and filtered out wrist-flip
-                            solutions.</li>
-                        <li>Integrated a <strong>force-torque sensor</strong> for contact detection and a safety
-                            stop, as one layer of a <strong>multi-layer safety system</strong> around expensive lab
-                            equipment.</li>
-                    </ul>
-
-                    <h4>Hardware &amp; Leadership</h4>
-                    <ul>
-                        <li>Designed and built the xArm6 mount (CNC-machined plate), co-designed the 3D-printed
-                            rack-and-pinion gripper, and sized the compute battery (4S LiPo, about 130 W peak).</li>
-                        <li>Led the 5-person team: schedule, budget and purchasing, the safety test plan, and
-                            communication with lab operations staff.</li>
-                    </ul>
                 </div>
 
                 <aside class="sidebar-content">
@@ -180,17 +127,14 @@
             <h2>Engineering Challenges</h2>
             <div class="grid">
                 <div class="card-body challenge-card">
-                    <h4>Transparent, Symmetric Plates</h4>
-                    <p>Only 35&ndash;57% of the plate's pixels had valid depth, and the two 180&deg; orientations
-                        scored almost the same (ratio about 0.999). <strong>Flip correction</strong>, an A1-corner
-                        convention, and <strong>multi-view averaging</strong> made the poses usable.</p>
+                    <h4>Transparent Plates</h4>
+                    <p>Little valid depth and near-identical flipped poses, so I added <strong>flip
+                        correction</strong> and <strong>multi-view averaging</strong>.</p>
                 </div>
                 <div class="card-body challenge-card">
-                    <h4>Collision-Free IK Near Instruments</h4>
-                    <p>The coarse OctoMap voxels blocked reachable grasps. I fixed this with exact
-                        <strong>collision boxes</strong> placed relative to the <strong>FoundationPose</strong> pose of
-                        the tray or well plate, retrying IK without the OctoMap, and a 50 mm retreat before moving
-                        home.</p>
+                    <h4>Blocked Grasps</h4>
+                    <p>Coarse OctoMap voxels blocked reachable grasps, so I added exact <strong>collision
+                        boxes</strong> and <strong>IK retries</strong>.</p>
                 </div>
             </div>
         </section>
